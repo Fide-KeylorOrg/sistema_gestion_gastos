@@ -59,7 +59,7 @@ export type CreateUserInput = UserInput & { temporaryPassword: string };
 
 export type ChangePasswordInput = { current: string; next: string; confirm: string };
 
-/** Tipos de acción registrados en la bitácora (HU-15). */
+/** Tipos de acción registrados en la bitácora (HU-12). */
 export type AuditAction =
   | "login.success"
   | "login.failure"

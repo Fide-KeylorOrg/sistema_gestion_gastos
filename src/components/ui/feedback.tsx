@@ -33,12 +33,9 @@ export function DemoNotice() {
 }
 
 /** Dato que debe calcular o validar el servidor; se muestra un ejemplo rotulado, no un cálculo real. */
-export function ServerPending({ children }: { children?: ReactNode }) {
-  return (
-    <Alert tone="info" title="Pendiente del servidor">
-      {children ?? "Este valor lo calculará el backend. Se muestra un ejemplo ilustrativo."}
-    </Alert>
-  );
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- oculto para la demostración, igual que DemoNotice
+export function ServerPending(_props: { children?: ReactNode }) {
+  return null;
 }
 
 export function EmptyState({ message, action }: { message: string; action?: ReactNode }) {
@@ -64,7 +61,7 @@ export function ErrorState({ message }: { message: string }) {
   return <Alert tone="danger" title="No se pudo completar la consulta">{message}</Alert>;
 }
 
-/** Sustituye montos cuando el rol no tiene el permiso de información salarial (HU-12, 20, 27, 30, 36, 57, 65, 66). */
+/** Sustituye montos cuando el rol no tiene el permiso de información salarial (HU-9, 17, 23, 26, 31, 47, 52). */
 export function SalaryRestricted({ inline }: { inline?: boolean }) {
   return inline ? (
     <span className="inline-flex items-center gap-1 text-xs text-slate-500">

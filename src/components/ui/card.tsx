@@ -26,7 +26,7 @@ export function Card({ title, subtitle, actions, children, className, padded = t
   );
 }
 
-export function KpiCard({ label, value, hint, href }: { label: string; value: ReactNode; hint?: ReactNode; href?: string }) {
+export function KpiCard({ label, value, hint, href, tone }: { label: string; value: ReactNode; hint?: ReactNode; href?: string; tone?: "danger" }) {
   const body = (
     <>
       <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{label}</p>
@@ -34,7 +34,7 @@ export function KpiCard({ label, value, hint, href }: { label: string; value: Re
       {hint && <p className="mt-1 text-[13px] text-slate-500">{hint}</p>}
     </>
   );
-  const cls = "block rounded-lg border border-slate-200 bg-white p-4 shadow-[0_1px_2px_0_rgba(15,23,42,0.05)]";
+  const cls = cn("block rounded-lg border p-4 shadow-[0_1px_2px_0_rgba(15,23,42,0.05)]", tone === "danger" ? "border-red-200 bg-red-50" : "border-slate-200 bg-white");
   return href ? (
     <Link href={href} className={cn(cls, "hover:border-blue-300")}>
       {body}

@@ -15,7 +15,7 @@ import { parseAdvanceForm } from "../validation";
 const STATUS_TONE = { PENDIENTE: "warning", DESCONTADO: "success", ANULADO: "neutral" } as const;
 const STATUS_LABEL: Record<AdvanceStatus, string> = { PENDIENTE: "Pendiente", DESCONTADO: "Descontado", ANULADO: "Anulado" };
 
-/** HU-35 (registrar, modificar, anular) y HU-36 (consultar y filtrar). Requiere permiso de información salarial. */
+/** HU-30 (registrar, modificar, anular) y HU-31 (consultar y filtrar). Requiere permiso de información salarial. */
 export function AdvancesTab({ employee, records, canEdit }: { employee: Employee; records: SalaryAdvance[]; canEdit: boolean }) {
   const { can } = useSession();
   const toast = useToast();

@@ -60,7 +60,7 @@ export const NOVELTY_TYPE_LABEL: Record<NoveltyType, string> = {
   AUSENCIA: "Ausencia",
 };
 export const NOVELTY_UNIT: Record<NoveltyType, "horas" | "días"> = { HORAS_EXTRA: "horas", FERIADO_TRABAJADO: "días", PERMISO_SIN_GOCE: "días", AUSENCIA: "días" };
-/** Rango máximo por registro (HU-19 escenario 2, "fuera de rango"). PENDIENTE: confirmar límites con la administración. */
+/** Rango máximo por registro (HU-16 escenario 2, "fuera de rango"). PENDIENTE: confirmar límites con la administración. */
 export const NOVELTY_MAX: Record<"horas" | "días", number> = { horas: 24, días: 31 };
 
 export type Novelty = {
@@ -93,7 +93,7 @@ export type EmployeeSalaryView = {
 
 export type RateScope = "OBRERO" | "PATRONAL";
 export type RateValueType = "PERCENT" | "FIXED" | "RANGES";
-/** Parámetro global de cargas sociales y retenciones (HU-22). Valores de ejemplo, no oficiales. */
+/** Parámetro global de cargas sociales y retenciones (HU-19). Valores de ejemplo, no oficiales. */
 export type GlobalRate = {
   id: string;
   concept: string;
@@ -103,7 +103,7 @@ export type GlobalRate = {
   value: number | null;
   ranges?: { from: number; to: number | null; percent: number }[];
   effectiveFrom: ISODate;
-  /** Si es true no se puede modificar y se muestra el motivo (HU-22 escenario 3). */
+  /** Si es true no se puede modificar y se muestra el motivo (HU-19 escenario 3). */
   locked: boolean;
   lockReason?: string;
 };
@@ -125,8 +125,5 @@ export type LiquidationResult =
       concepts: { concept: string; basis: string; days: number | null; amount: number }[];
       total: number;
     };
-
-/** Estado de la generación del archivo CCSS (HU-24). */
-export type CcssCheck = { ok: true } | { ok: false; reason: "NOT_CLOSED" | "MISSING_DATA"; missing?: { employee: string; field: string }[] };
 
 export type Payslip = { payrollId: string; periodStart: ISODate; periodEnd: ISODate; employeeName: string; idNumber: string; position: string; items: PayrollItem[]; totals: LineTotals };

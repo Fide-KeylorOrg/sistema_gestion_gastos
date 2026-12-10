@@ -7,7 +7,7 @@ import { Alert, Button, Card, DemoNotice, ErrorState, FormField, Input, Loading,
 import { isEmail } from "@/lib/validation";
 import { useSession } from "@/features/access/demo-session";
 
-/** HU-41 (anticipación se define por gasto), HU-42 (destinatarios globales) y HU-43 (vista previa del aviso). */
+/** HU-36 (anticipación por gasto y destinatarios globales) y HU-37 (vista previa del aviso). */
 export function NotificationSettingsView() {
   const q = useQuery(["notif-settings"], () => services.expenses.getNotificationSettings());
   const toast = useToast();

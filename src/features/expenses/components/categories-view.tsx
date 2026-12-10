@@ -24,7 +24,7 @@ export function CategoriesView() {
 
   return (
     <>
-      <PageHeader title="Categorías de gastos" subtitle="Clasifique las obligaciones para organizarlas y analizarlas." actions={canCreate && <Button icon="add" onClick={() => setForm({})}>Crear categoría</Button>} />
+      <PageHeader title="Categorías de gastos" subtitle="Clasifique las obligaciones para organizarlas y analizarlas." actions={canCreate && <Button variant="secondary" icon="add" onClick={() => setForm({})}>Crear categoría</Button>} />
       <div className="mb-4"><DemoNotice /></div>
       {cats.loading ? <Loading /> : cats.error ? <ErrorState message={cats.error} /> : (
         <div className="grid gap-6 lg:grid-cols-5">

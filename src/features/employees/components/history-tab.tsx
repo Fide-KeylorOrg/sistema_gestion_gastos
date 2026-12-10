@@ -9,7 +9,7 @@ import { Alert, Button, EmptyState, ErrorState, FormField, Input, Loading, Pagin
 import { SalaryAmount } from "@/features/access/salary-amount";
 import { WORK_HISTORY_LABEL, type WorkHistoryType } from "../types";
 
-/** HU-30: del más reciente al más antiguo, paginado y filtrable. Solo lectura: no existe modificar ni eliminar. */
+/** HU-26: del más reciente al más antiguo, paginado y filtrable. Solo lectura: no existe modificar ni eliminar. */
 export function HistoryTab({ employeeId }: { employeeId: string }) {
   const [f, setF] = useState({ type: "" as WorkHistoryType | "", from: "", to: "" });
   const q = useQuery(["history", employeeId, f], () => services.employees.history(employeeId, { type: f.type, from: f.from || undefined, to: f.to || undefined }));

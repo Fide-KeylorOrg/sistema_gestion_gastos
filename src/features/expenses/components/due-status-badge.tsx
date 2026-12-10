@@ -2,7 +2,7 @@ import { Badge } from "@/components/ui/badge";
 import { DUE_STATUS_LABEL, type DueRow } from "../types";
 import { DUE_SOON_DAYS } from "../status";
 
-/** Misma presentación en gastos, calendario y dashboard (HU-52, HU-60). */
+/** Misma presentación en gastos, calendario y dashboard (HU-43, HU-50). */
 export function DueStatusBadge({ row }: { row: Pick<DueRow, "status" | "daysToDue"> }) {
   const soon = row.status === "PENDING" && row.daysToDue >= 0 && row.daysToDue <= DUE_SOON_DAYS;
   return (

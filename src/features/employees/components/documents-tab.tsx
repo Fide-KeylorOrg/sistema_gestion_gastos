@@ -9,7 +9,7 @@ import { Alert, Button, ConfirmDialog, EmptyState, FileInput, FormField, Input, 
 import { DOCUMENT_TYPES_WITH_EXPIRY, DOCUMENT_TYPE_LABEL, type DocumentType, type EmployeeDocument } from "../types";
 import { validateDocument } from "../validation";
 
-/** HU-33 (adjuntar) y HU-34 (consultar, descargar, reemplazar y eliminar con confirmación). */
+/** HU-29: adjuntar, consultar, descargar, reemplazar y eliminar con confirmación. */
 export function DocumentsTab({ employeeId, records, canEdit }: { employeeId: string; records: EmployeeDocument[]; canEdit: boolean }) {
   const toast = useToast();
   const [adding, setAdding] = useState(false);

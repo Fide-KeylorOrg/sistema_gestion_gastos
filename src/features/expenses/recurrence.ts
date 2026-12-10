@@ -4,7 +4,7 @@ import type { Recurrence } from "./types";
 const MONTHS_STEP: Partial<Record<Recurrence, number>> = { MONTHLY: 1, QUARTERLY: 3, YEARLY: 12 };
 
 /**
- * Siguiente fecha de vencimiento según la frecuencia (HU-40, HU-44). Aritmética de calendario simple;
+ * Siguiente fecha de vencimiento según la frecuencia (HU-35, HU-38). Aritmética de calendario simple;
  * el backend debe aplicar la misma regla (p. ej. día 31 → último día del mes más corto).
  */
 export function nextDueDate(from: ISODate, recurrence: Recurrence): ISODate | null {

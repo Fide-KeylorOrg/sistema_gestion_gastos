@@ -11,7 +11,7 @@ import { NOVELTY_TYPE_LABEL, NOVELTY_UNIT } from "../types";
 import { NoveltyModal, type NoveltyModalState } from "./novelty-modal";
 import { PayrollStatusBadge, PayslipModal } from "./payroll-parts";
 
-/** HU-19 (horas y permisos) y comprobantes de pago por período. */
+/** HU-16 (horas y permisos) y comprobantes de pago por período. */
 export function NoveltiesView() {
   const payrolls = useQuery(["payrolls-all"], () => services.payroll.list({}));
   const [tab, setTab] = useState<"novedades" | "comprobantes">("novedades");

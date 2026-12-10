@@ -87,7 +87,7 @@ export type DueFilters = {
   status?: DueStatus | "";
   from?: ISODate;
   to?: ISODate;
-  /** Historial por período (HU-46). */
+  /** Historial por período (HU-40). */
   periodYear?: number;
   periodMonth?: number; // 0-11
 };

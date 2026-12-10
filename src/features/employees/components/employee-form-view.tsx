@@ -12,7 +12,7 @@ import { parseEmployeeForm, type EmployeeFormValues } from "../validation";
 
 const BLANK: EmployeeFormValues = { idType: "NATIONAL_ID", idNumber: "", firstName: "", lastName1: "", lastName2: "", birthDate: "", email: "", phone: "", address: "", position: "", hireDate: "", salaryBasis: "MONTHLY", baseSalary: "", contractEndsOn: "" };
 
-/** Registrar (HU-25) y editar (HU-28). Con `employeeId` es edición. */
+/** Registrar (HU-21) y editar (HU-24). Con `employeeId` es edición. */
 export function EmployeeFormView({ employeeId }: { employeeId?: string }) {
   const rec = useQuery(["employee-form", employeeId], () => (employeeId ? services.employees.getRecord(employeeId) : Promise.resolve(null)));
   if (employeeId && rec.loading) return <Loading />;

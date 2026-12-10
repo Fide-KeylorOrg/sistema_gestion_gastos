@@ -26,7 +26,7 @@ export function UsersListView() {
       <PageHeader
         title="Usuarios"
         subtitle="Cuentas con acceso al sistema, su rol y su estado."
-        actions={<Button icon="person_add" onClick={() => setCreating(true)}>Crear usuario</Button>}
+        actions={<Button variant="secondary" icon="person_add" onClick={() => setCreating(true)}>Crear usuario</Button>}
       />
       <div className="mb-4"><DemoNotice /></div>
 

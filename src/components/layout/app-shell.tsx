@@ -96,12 +96,12 @@ function Sidebar({ open, pathname, onNavigate }: { open: boolean; pathname: stri
           const hasActive = items.some((i) => i.href === current);
           const isOpen = expanded[g.id] ?? hasActive;
           return (
-            <div key={g.id}>
+            <div key={g.id} className="mt-4 border-t border-slate-800 pt-4">
               <button
                 type="button"
                 aria-expanded={isOpen}
                 onClick={() => setExpanded((s) => ({ ...s, [g.id]: !isOpen }))}
-                className={cn("flex w-full items-center gap-3 rounded-md px-3 py-2 text-left text-sm font-medium hover:bg-slate-800 hover:text-slate-50", hasActive && !isOpen && "text-white")}
+                className={cn("flex w-full items-center gap-3 rounded-md px-3 py-2 text-left text-[13px] font-medium hover:bg-slate-800 hover:text-slate-50", hasActive && !isOpen && "text-white")}
               >
                 <Icon name={g.icon} className="text-slate-500" />
                 <span className="flex-1">{g.label}</span>
@@ -116,7 +116,7 @@ function Sidebar({ open, pathname, onNavigate }: { open: boolean; pathname: stri
                         onClick={onNavigate}
                         aria-current={current === i.href ? "page" : undefined}
                         className={cn(
-                          "block rounded-md py-2 pl-11 pr-3 text-sm hover:bg-slate-800 hover:text-slate-50",
+                          "block rounded-md py-2 pl-11 pr-3 text-[13px] hover:bg-slate-800 hover:text-slate-50",
                           current === i.href && "bg-blue-700 font-semibold text-white hover:bg-blue-700",
                         )}
                       >

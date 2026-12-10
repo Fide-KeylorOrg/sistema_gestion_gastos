@@ -5,17 +5,18 @@ import { useState } from "react";
 import { services } from "@/services";
 import { useQuery } from "@/lib/use-query";
 import { formatCRC, formatDate, monthName } from "@/lib/format";
-import { Alert, Badge, Button, Card, DemoNotice, EmptyState, ErrorState, KpiCard, Loading, PageHeader, Select, Tabs } from "@/components/ui";
+import { Alert, Badge, Button, Card, DemoNotice, EmptyState, ErrorState, KpiCard, Loading, PageHeader, Select } from "@/components/ui";
 import { SalaryRestricted } from "@/components/ui/feedback";
 import { useSession } from "@/features/access/demo-session";
 import { DueStatusBadge } from "@/features/expenses/components/due-status-badge";
 import { DEMO_TODAY } from "@/services/demo/clock";
 import type { ComparisonMode, PeriodRef } from "../types";
 
-/** HU-61 a 66: indicadores, próximos y vencidos, y comparaciones entre períodos. */
+/** HU-49 a 52: indicadores, próximos y vencidos, y enlace al registro de origen. La comparación es el reporte de gastos por categoría (HU-41 esc. 3). */
 export function DashboardView() {
   const q = useQuery(["dashboard"], () => services.dashboard.summary());
   const { can } = useSession();
+  const [showComparison, setShowComparison] = useState(false);
 
   if (q.loading) return <Loading />;
   if (q.error) return <ErrorState message={q.error} />;
@@ -28,13 +29,27 @@ export function DashboardView() {
       <div className="mb-4"><DemoNotice /></div>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <KpiCard label="Colaboradores activos" value={s.activeEmployees} href="/empleados?estado=activo" hint={total === 0 ? "No hay colaboradores registrados." : "Ver listado de activos"} />
-        <KpiCard label="Colaboradores inactivos" value={s.inactiveEmployees} href="/empleados?estado=inactivo" hint={s.lastStatusChange ? `Último cambio: ${s.lastStatusChange.employeeName}, ${formatDate(s.lastStatusChange.date)}` : "Sin cambios de estado"} />
+        <KpiCard label="Vencidos" value={s.overdue.length} tone={s.overdue.length > 0 ? "danger" : undefined} hint={s.overdue.length ? "Requieren atención" : "No hay obligaciones vencidas."} />
         <KpiCard label="Próximos 7 días" value={s.upcoming.length} hint="Pagos y obligaciones por vencer" />
-        <KpiCard label="Vencidos" value={s.overdue.length} hint={s.overdue.length ? "Requieren atención" : "No hay obligaciones vencidas."} />
+        <KpiCard label={`Gastos pendientes de ${monthName(M)}`} value={formatCRC(s.monthPending.amount)} href="/gastos" hint={s.monthPending.count ? `${s.monthPending.count} obligaciones sin pagar, monto estimado` : "No hay gastos pendientes este mes."} />
+        <KpiCard label="Colaboradores activos" value={s.activeEmployees} href="/empleados?estado=activo" hint={`${s.inactiveEmployees} inactivos${total === 0 ? " · No hay colaboradores registrados." : ""}`} />
       </div>
 
       <div className="mt-6 grid gap-6 xl:grid-cols-5">
+        <Card className="border-red-200 xl:col-span-2" title="Vencidos" subtitle="Obligaciones y permisos fuera de plazo" padded={false}>
+          {s.overdue.length === 0 ? <EmptyState message="No hay obligaciones vencidas." /> : (
+            <ul className="divide-y divide-slate-100">
+              {s.overdue.map((r) => (
+                <li key={r.due.id} className="px-4 py-3">
+                  <div className="mb-1 flex flex-wrap items-center gap-2"><span className="tnum rounded bg-red-100 px-1.5 py-0.5 text-xs font-medium text-red-700">{formatDate(r.due.dueDate)}</span><Badge tone="danger">Vencido hace {Math.abs(r.daysToDue)} días</Badge>{r.expense.kind === "PERMIT" && <Badge tone="neutral">Permiso</Badge>}</div>
+                  <div className="flex items-start justify-between gap-2"><div><p className="font-semibold text-slate-900">{r.expense.concept}</p><p className="text-xs text-slate-500">{r.categoryName}</p></div>
+                    <div className="text-right"><p className="tnum font-bold text-slate-900">{formatCRC(r.due.estimatedAmount)}</p><Link className="text-sm font-medium text-blue-700 hover:underline" href={`/gastos/${r.due.id}`}>{r.expense.kind === "PERMIT" ? "Subsanar" : "Pagar"}</Link></div></div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Card>
+
         <Card className="xl:col-span-3" title="Próximos pagos y obligaciones pendientes" subtitle="Dentro de los próximos 7 días, de la fecha más cercana a la más lejana" padded={false}>
           {s.upcoming.length === 0 ? <EmptyState message="No hay pagos ni obligaciones pendientes en los próximos 7 días." /> : (
             <ul className="divide-y divide-slate-100">
@@ -56,23 +71,9 @@ export function DashboardView() {
           )}
           <div className="border-t border-slate-100 px-4 py-3 text-center text-[13px]"><Link href="/calendario" className="font-medium text-blue-700 hover:underline">Ver todas las obligaciones en el calendario</Link></div>
         </Card>
-
-        <Card className="border-red-200 xl:col-span-2" title="Vencidos" subtitle="Obligaciones y permisos fuera de plazo" padded={false}>
-          {s.overdue.length === 0 ? <EmptyState message="No hay obligaciones vencidas." /> : (
-            <ul className="divide-y divide-slate-100">
-              {s.overdue.map((r) => (
-                <li key={r.due.id} className="px-4 py-3">
-                  <div className="mb-1 flex flex-wrap items-center gap-2"><span className="tnum rounded bg-red-100 px-1.5 py-0.5 text-xs font-medium text-red-700">{formatDate(r.due.dueDate)}</span><Badge tone="danger">Vencido hace {Math.abs(r.daysToDue)} días</Badge>{r.expense.kind === "PERMIT" && <Badge tone="neutral">Permiso</Badge>}</div>
-                  <div className="flex items-start justify-between gap-2"><div><p className="font-semibold text-slate-900">{r.expense.concept}</p><p className="text-xs text-slate-500">{r.categoryName}</p></div>
-                    <div className="text-right"><p className="tnum font-bold text-slate-900">{formatCRC(r.due.estimatedAmount)}</p><Link className="text-sm font-medium text-blue-700 hover:underline" href={`/gastos/${r.due.id}`}>{r.expense.kind === "PERMIT" ? "Subsanar" : "Pagar"}</Link></div></div>
-                </li>
-              ))}
-            </ul>
-          )}
-        </Card>
       </div>
 
-      <div className="mt-6"><Comparison /></div>
+      <div className="mt-6">{showComparison ? <Comparison /> : <Button variant="secondary" icon="bar_chart" onClick={() => setShowComparison(true)}>Comparar períodos</Button>}</div>
     </>
   );
 }
@@ -82,9 +83,7 @@ const Y = +DEMO_TODAY.slice(0, 4);
 const M = +DEMO_TODAY.slice(5, 7) - 1;
 
 function Comparison() {
-  const { can } = useSession();
   const [mode, setMode] = useState<ComparisonMode>("MONTH");
-  const [tab, setTab] = useState<"gastos" | "planilla">("gastos");
   const [a, setA] = useState<PeriodRef>(M === 0 ? { year: Y - 1, month: 11 } : { year: Y, month: M - 1 });
   const [b, setB] = useState<PeriodRef>({ year: Y, month: M });
   const years = [Y - 1, Y, Y + 1];
@@ -92,7 +91,7 @@ function Comparison() {
   const same = mode === "YEAR" ? a.year === b.year : a.year === b.year && a.month === b.month;
 
   return (
-    <Card title="Comparar períodos" subtitle="Análisis comparativo de gastos administrativos y planilla"
+    <Card title="Comparar períodos" subtitle="Gastos administrativos por categoría entre dos períodos"
       actions={<div role="group" aria-label="Tipo de comparación" className="inline-flex rounded-md border border-slate-300 p-0.5">{(["MONTH", "YEAR"] as ComparisonMode[]).map((m) => <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)} className={`rounded px-3 py-1 text-sm font-medium ${mode === m ? "bg-blue-700 text-white" : "text-slate-600"}`}>{m === "MONTH" ? "Mes" : "Año"}</button>)}</div>}>
       <div className="mb-4 flex flex-wrap items-end gap-3">
         <Picker label="Período A" mode={mode} value={a} years={years} onChange={(p) => set("a", p)} id="pa" />
@@ -100,8 +99,7 @@ function Comparison() {
         <Picker label="Período B" mode={mode} value={b} years={years} onChange={(p) => set("b", p)} id="pb" />
       </div>
       {same && <Alert tone="warning" className="mb-4">Seleccione dos períodos distintos para comparar.</Alert>}
-      <Tabs label="Tipo de comparación" value={tab} onChange={setTab} tabs={[{ id: "gastos", label: "Gastos administrativos" }, { id: "planilla", label: can("payroll.salaries") ? "Costo de planilla y horas extra" : "Costo de planilla y horas extra (restringido)" }]} />
-      <div className="mt-4">{tab === "gastos" ? <ExpenseComparisonPanel mode={mode} a={a} b={b} /> : can("payroll.salaries") ? <PayrollComparisonPanel mode={mode} a={a} b={b} /> : <SalaryRestricted />}</div>
+      <ExpenseComparisonPanel mode={mode} a={a} b={b} />
     </Card>
   );
 }
@@ -144,27 +142,6 @@ function ExpenseComparisonPanel({ mode, a, b }: { mode: ComparisonMode; a: Perio
       <div className="flex justify-end"><Button variant="secondary" icon="open_in_new" href="/gastos">Ver detalle de gastos comparados</Button></div>
     </div>
   );
-}
-
-function PayrollComparisonPanel({ mode, a, b }: { mode: ComparisonMode; a: PeriodRef; b: PeriodRef }) {
-  const q = useQuery(["cmp-pay", mode, a, b], () => services.dashboard.comparePayroll(mode, a, b));
-  if (q.loading) return <Loading />;
-  if (q.error || !q.data) return <ErrorState message={q.error ?? "Sin datos"} />;
-  const c = q.data;
-  return (
-    <div className="space-y-4">
-      <Alert tone="info">Definición de «costo de planilla» pendiente de confirmar con la administración; la demostración usa el salario bruto acumulado de ejemplo.</Alert>
-      <div className="grid gap-6 sm:grid-cols-2"><PayrollColumn label={c.labelA} d={c.a} /><PayrollColumn label={c.labelB} d={c.b} /></div>
-      <div className="flex justify-end"><Button variant="secondary" icon="open_in_new" href="/planilla">Ver planillas</Button></div>
-    </div>
-  );
-}
-
-function PayrollColumn({ label, d }: { label: string; d: { cost: number; overtimeHours: number } | null }) {
-  return d ? (
-    <div className="space-y-3"><p className="font-semibold text-slate-900">{label}</p>
-      <Stat l="Costo de planilla (ejemplo)" v={formatCRC(d.cost)} /><Stat l="Horas extra" v={`${d.overtimeHours} h`} /></div>
-  ) : <div className="space-y-3"><p className="font-semibold text-slate-900">{label}</p><Alert tone="warning">Este período no tiene planilla registrada.</Alert></div>;
 }
 
 const Stat = ({ l, v, note, tone }: { l: string; v: string; note?: string; tone?: "danger" | "ok" }) => (

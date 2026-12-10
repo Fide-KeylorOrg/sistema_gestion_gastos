@@ -208,7 +208,7 @@ Las interfaces del sistema se organizan en seis grupos: los servicios de negocio
 | RolesService | Consulta y administración de los roles y de los permisos que tiene cada uno. |
 | AuditService | Consulta de la bitácora de actividad con filtros por usuario, acción y fechas. Es de solo lectura: no ofrece modificar ni eliminar registros (HU-12). |
 | EmployeesService | Gestión de empleados y sus expedientes: datos personales, estado activo o inactivo, historial laboral, vacaciones, incapacidades, documentos y adelantos salariales. |
-| PayrollService | Gestión de planillas: crear y editar planillas, cerrarlas, verificar el archivo de la CCSS, generar colillas, registrar horas y permisos, consultar la información salarial, administrar las tasas y calcular liquidaciones. Las operaciones que modifican varias líneas se ejecutan como una transacción (RQNF-012). |
+| PayrollService | Gestión de planillas: crear y editar planillas, cerrarlas, generar colillas, registrar horas y permisos, consultar la información salarial, administrar las tasas y calcular liquidaciones. Las operaciones que modifican varias líneas se ejecutan como una transacción (RQNF-012). |
 | ExpensesService | Gestión de gastos y obligaciones: registrar, editar y eliminar gastos, registrar y anular pagos, finalizar recurrencias, administrar categorías y configurar las notificaciones. |
 | CalendarService | Entrega los eventos administrativos de cada mes para mostrarlos en el calendario. |
 | DashboardService | Entrega el resumen del dashboard y las comparaciones de gastos y de planillas entre períodos, calculadas con consultas de agregación en la base de datos. |

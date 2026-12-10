@@ -27,7 +27,7 @@ export type EmployeeFormValues = {
   contractEndsOn: string;
 };
 
-/** HU-25 y HU-28. `today` es la fecha actual (el servidor usa la suya). */
+/** HU-21 y HU-24. `today` es la fecha actual (el servidor usa la suya). */
 export function parseEmployeeForm(v: EmployeeFormValues, today: ISODate): { errors: FieldErrors; input?: EmployeeInput } {
   const e: FieldErrors = {};
   if (!v.idType) e.idType = "Seleccione el tipo de identificación.";
@@ -73,7 +73,7 @@ export function parseEmployeeForm(v: EmployeeFormValues, today: ISODate): { erro
   };
 }
 
-/** HU-29: inactivar (fecha + motivo) o reactivar (fecha de reingreso). */
+/** HU-25: inactivar (fecha + motivo) o reactivar (fecha de reingreso). */
 export function validateStatusChange(v: { date: string; reason?: string }, opts: { needsReason: boolean; hireDate: ISODate; today: ISODate }): FieldErrors {
   const e: FieldErrors = {};
   if (isBlank(v.date)) e.date = MSG.required;
@@ -83,7 +83,7 @@ export function validateStatusChange(v: { date: string; reason?: string }, opts:
   return e;
 }
 
-/** HU-31 y HU-32 (fechas). Los traslapes y el saldo los valida el servidor. */
+/** HU-27 y HU-28 (fechas). Los traslapes y el saldo los valida el servidor. */
 export function validateDateRange(v: { start: string; end: string }): FieldErrors {
   const e: FieldErrors = {};
   if (isBlank(v.start)) e.start = MSG.required;
@@ -105,7 +105,7 @@ export function validateDocument(v: { type: string; hasFile: boolean; expiresOn:
   return e;
 }
 
-/** HU-35. El límite configurable del adelanto aún no existe: PENDIENTE de definir con la administración. */
+/** HU-30. El límite configurable del adelanto aún no existe: PENDIENTE de definir con la administración. */
 export function parseAdvanceForm(v: { amount: string; date: string; periodId: string }): { errors: FieldErrors; amount?: number } {
   const e: FieldErrors = {};
   const amount = parseNumber(v.amount);
@@ -118,7 +118,7 @@ export function parseAdvanceForm(v: { amount: string; date: string; periodId: st
   return Object.keys(e).length ? { errors: e } : { errors: e, amount: amount! };
 }
 
-/** HU-21. */
+/** HU-18. */
 export function parseSalaryForm(v: { salaryBasis: string; baseSalary: string; effectiveFrom: string }): { errors: FieldErrors; baseSalary?: number } {
   const e: FieldErrors = {};
   if (!v.salaryBasis) e.salaryBasis = "Seleccione el tipo de salario.";

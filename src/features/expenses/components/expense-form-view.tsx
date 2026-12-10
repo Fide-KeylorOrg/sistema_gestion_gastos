@@ -12,7 +12,7 @@ import { parseExpenseForm, type ExpenseFormValues } from "../validation";
 
 const BLANK: ExpenseFormValues = { concept: "", categoryId: "", kind: "PAYMENT", amount: "", dueDate: "", referenceNumber: "", notes: "", recurring: false, recurrence: "", recurrenceEndsOn: "", notify: true, notifyDays: "7", recipients: "" };
 
-/** Registrar (HU-37, 40, 41, 42, 47, 51) y editar (HU-39, 50). Con `expenseId` es edición. */
+/** Registrar (HU-32, 35, 36, 41) y editar (HU-34, 45). Con `expenseId` es edición. */
 export function ExpenseFormView({ expenseId }: { expenseId?: string }) {
   const editing = !!expenseId;
   const existing = useQuery(["expense-edit", expenseId], () => (expenseId ? services.expenses.getExpense(expenseId) : Promise.resolve(null)));
@@ -92,7 +92,7 @@ function Form({ initial, initialAttachment, expenseId, backHref, categories, glo
           </div>
         </Card>
 
-        <Card title="Periodicidad" subtitle="Para obligaciones que se repiten (HU-40).">
+        <Card title="Periodicidad" subtitle="Para obligaciones que se repiten (HU-35).">
           <div className="space-y-4">
             <Checkbox label="Es recurrente" checked={v.recurring} onChange={(ev) => setV({ ...v, recurring: ev.target.checked, recurrence: ev.target.checked ? v.recurrence : "" })} />
             {v.recurring ? (
@@ -108,7 +108,7 @@ function Form({ initial, initialAttachment, expenseId, backHref, categories, glo
           </div>
         </Card>
 
-        <Card title="Recordatorios por correo" subtitle="El servidor enviará los avisos; aquí solo se configuran (HU-41, 42).">
+        <Card title="Recordatorios por correo" subtitle="El servidor enviará los avisos; aquí solo se configuran (HU-36).">
           <div className="space-y-4">
             <Checkbox label="Activar recordatorios por correo" checked={v.notify} onChange={(ev) => setV({ ...v, notify: ev.target.checked })} />
             {v.notify && (

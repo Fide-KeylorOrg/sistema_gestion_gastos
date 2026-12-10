@@ -8,7 +8,7 @@ import { Alert, Button, Card, FormField, Input, PageHeader, useToast } from "@/c
 import { validateChangePassword } from "@/features/users/validation";
 import { PASSWORD_MIN_LENGTH } from "@/lib/validation";
 
-/** HU-13. `forced` representa el escenario 3 (contraseña temporal): no ofrece cancelar ni navegar a otras pantallas. */
+/** HU-10. `forced` representa el escenario 3 (contraseña temporal): no ofrece cancelar ni navegar a otras pantallas. */
 export function ChangePasswordView({ forced }: { forced: boolean }) {
   const toast = useToast();
   const router = useRouter();

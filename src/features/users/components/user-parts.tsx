@@ -5,7 +5,7 @@ import { cn } from "@/lib/cn";
 
 export const UserStatusBadge = ({ active }: { active: boolean }) => <Badge tone={active ? "success" : "neutral"}>{active ? "Activo" : "Inactivo"}</Badge>;
 
-/** Matriz de permisos módulo × acción (HU-9, 10, 11). Solo lectura si no se pasa onChange. */
+/** Matriz de permisos módulo × acción (HU-5). Solo lectura si no se pasa onChange. */
 export function PermissionMatrix({ value, onChange, error }: { value: PermissionKey[]; onChange?: (v: PermissionKey[]) => void; error?: string }) {
   const actions = ["view", "edit", "salaries", "manage"] as const;
   const toggle = (k: PermissionKey) => onChange?.(value.includes(k) ? value.filter((x) => x !== k) : [...value, k]);

@@ -8,11 +8,12 @@ export type UpcomingItem =
 export type DashboardSummary = {
   activeEmployees: number;
   inactiveEmployees: number;
-  lastStatusChange?: { employeeName: string; date: ISODate };
-  /** Próximos 7 días, de la fecha más cercana a la más lejana (HU-62). */
+  /** Próximos 7 días, de la fecha más cercana a la más lejana (HU-50). */
   upcoming: UpcomingItem[];
-  /** Vencidos, separados de los próximos (HU-63). */
+  /** Vencidos, separados de los próximos (HU-51). */
   overdue: DueRow[];
+  /** Vencimientos sin pagar del mes en curso, incluidos los ya vencidos; monto estimado. */
+  monthPending: { count: number; amount: number };
 };
 
 export type ComparisonMode = "MONTH" | "YEAR";
@@ -25,14 +26,7 @@ export type ExpenseComparison = {
   totalB: number;
   difference: number;
   byCategory: { category: string; a: number; b: number }[];
-  /** Un período sin gastos se muestra en cero (HU-64 escenario 3). */
+  /** Un período sin gastos se muestra en cero. */
   emptyA: boolean;
   emptyB: boolean;
-};
-
-export type PayrollComparison = {
-  labelA: string;
-  labelB: string;
-  a: { cost: number; overtimeHours: number } | null;
-  b: { cost: number; overtimeHours: number } | null;
 };

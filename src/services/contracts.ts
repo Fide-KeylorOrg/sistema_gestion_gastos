@@ -22,11 +22,11 @@ import type {
   StatusChangeInput, VacationInput, WorkHistoryEntry, WorkHistoryFilters,
 } from "@/features/employees/types";
 import type {
-  CcssCheck, CreatePayrollInput, EmployeeSalaryView, GlobalRate, LiquidationInput, LiquidationResult, Novelty, NoveltyFilters, NoveltyInput,
+  CreatePayrollInput, EmployeeSalaryView, GlobalRate, LiquidationInput, LiquidationResult, Novelty, NoveltyFilters, NoveltyInput,
   Payroll, PayrollDetail, PayrollFilters, PayrollSummary, Payslip, RateInput,
 } from "@/features/payroll/types";
 import type { CalendarEvent } from "@/features/calendar/types";
-import type { ComparisonMode, DashboardSummary, ExpenseComparison, PayrollComparison, PeriodRef } from "@/features/dashboard/types";
+import type { ComparisonMode, DashboardSummary, ExpenseComparison, PeriodRef } from "@/features/dashboard/types";
 
 export type UserRow = User & { roleName: string };
 
@@ -37,89 +37,86 @@ export interface UsersService {
   update(id: string, input: Omit<UserInput, "roleId">): Promise<Result<User>>; // HU-6
   setActive(id: string, active: boolean): Promise<Result>; // HU-7
   changeRole(id: string, roleId: string): Promise<Result>; // HU-8
-  resetPassword(id: string): Promise<Result<{ temporaryPassword: string }>>; // HU-14 (el servidor genera la clave)
-  changeOwnPassword(input: ChangePasswordInput): Promise<Result>; // HU-13
+  resetPassword(id: string): Promise<Result<{ temporaryPassword: string }>>; // HU-11 (el servidor genera la clave)
+  changeOwnPassword(input: ChangePasswordInput): Promise<Result>; // HU-10
 }
 
 export interface RolesService {
-  list(): Promise<RoleSummary[]>; // HU-10
-  get(id: string): Promise<RoleDetail | null>; // HU-10
-  create(input: { name: string; permissions: PermissionKey[] }): Promise<Result<Role>>; // HU-9
-  update(id: string, input: { name: string; permissions: PermissionKey[] }): Promise<Result<Role>>; // HU-11
+  list(): Promise<RoleSummary[]>; // gestión de roles: sin HU vigente
+  get(id: string): Promise<RoleDetail | null>; // gestión de roles: sin HU vigente
+  create(input: { name: string; permissions: PermissionKey[] }): Promise<Result<Role>>; // gestión de roles: sin HU vigente
+  update(id: string, input: { name: string; permissions: PermissionKey[] }): Promise<Result<Role>>; // gestión de roles: sin HU vigente
 }
 
 export interface AuditService {
-  list(filters: AuditFilters): Promise<AuditEntry[]>; // HU-15 (solo lectura: no existe modificar ni borrar)
+  list(filters: AuditFilters): Promise<AuditEntry[]>; // HU-12 (solo lectura: no existe modificar ni borrar)
 }
 
 export interface ExpensesService {
-  listDues(filters: DueFilters): Promise<DueRow[]>; // HU-38, 46, 47, 52
-  getDue(dueId: string): Promise<DueDetail | null>; // HU-46 (detalle), 45 (historial)
-  getExpense(expenseId: string): Promise<{ expense: ExpenseInput & { id: string }; dueId: string } | null>; // edición (HU-39)
-  create(input: ExpenseInput): Promise<Result<{ dueId: string }>>; // HU-37, 40, 41, 42, 47, 51
-  update(expenseId: string, input: ExpenseInput): Promise<Result<{ dueId: string }>>; // HU-39, 50 (tercer escenario)
-  remove(expenseId: string): Promise<Result>; // HU-49
-  markPaid(dueId: string, input: PaymentInput): Promise<Result<{ nextDueId?: string }>>; // HU-44, 51, 53
+  listDues(filters: DueFilters): Promise<DueRow[]>; // HU-33, 40, 41, 43
+  getDue(dueId: string): Promise<DueDetail | null>; // HU-40 (detalle e historial), 39 (pagos anulados)
+  getExpense(expenseId: string): Promise<{ expense: ExpenseInput & { id: string }; dueId: string } | null>; // edición (HU-34)
+  create(input: ExpenseInput): Promise<Result<{ dueId: string }>>; // HU-32, 35, 36, 41
+  update(expenseId: string, input: ExpenseInput): Promise<Result<{ dueId: string }>>; // HU-34, 45 (escenario 6)
+  remove(expenseId: string): Promise<Result>; // sin HU vigente
+  markPaid(dueId: string, input: PaymentInput): Promise<Result<{ nextDueId?: string }>>; // HU-38
   voidPayment(dueId: string, reason: string): Promise<Result>; // HU-39
-  finalizeRecurrence(expenseId: string, endsOn: ISODate): Promise<Result>; // HU-54
-  listCategories(): Promise<CategoryWithCount[]>; // HU-47, 48
-  createCategory(input: { name: string; description?: string }): Promise<Result<ExpenseCategory>>; // HU-48
+  finalizeRecurrence(expenseId: string, endsOn: ISODate): Promise<Result>; // HU-44
+  listCategories(): Promise<CategoryWithCount[]>; // HU-41, 42
+  createCategory(input: { name: string; description?: string }): Promise<Result<ExpenseCategory>>; // HU-42
   updateCategory(id: string, input: { name: string; description?: string; active?: boolean }): Promise<Result<ExpenseCategory>>;
-  getNotificationSettings(): Promise<NotificationSettings>; // HU-42
-  updateNotificationSettings(input: NotificationSettings): Promise<Result>; // HU-42
+  getNotificationSettings(): Promise<NotificationSettings>; // HU-36
+  updateNotificationSettings(input: NotificationSettings): Promise<Result>; // HU-36
 }
 
 export interface EmployeesService {
-  list(filters: EmployeeFilters): Promise<Employee[]>; // HU-26
+  list(filters: EmployeeFilters): Promise<Employee[]>; // HU-22
   positions(): Promise<string[]>;
-  getRecord(id: string): Promise<EmployeeRecord | null>; // HU-27, 33, 34, 36
-  create(input: EmployeeInput): Promise<Result<Employee>>; // HU-25
-  update(id: string, input: EmployeeInput): Promise<Result<Employee>>; // HU-28
-  deactivate(id: string, input: StatusChangeInput & { reason: string }): Promise<Result>; // HU-29
-  reactivate(id: string, input: StatusChangeInput): Promise<Result>; // HU-29
-  history(id: string, filters: WorkHistoryFilters): Promise<WorkHistoryEntry[]>; // HU-30
-  addVacation(id: string, input: VacationInput): Promise<Result>; // HU-31
-  updateVacation(id: string, vacationId: string, input: VacationInput): Promise<Result>; // HU-31
-  cancelVacation(id: string, vacationId: string): Promise<Result>; // HU-31
-  addDisability(id: string, input: DisabilityInput): Promise<Result>; // HU-32
-  updateDisability(id: string, disabilityId: string, input: DisabilityInput): Promise<Result>; // HU-32
-  cancelDisability(id: string, disabilityId: string): Promise<Result>; // HU-32
-  addDocument(id: string, input: DocumentInput): Promise<Result>; // HU-33
-  replaceDocument(id: string, documentId: string, file: { fileName: string; size: number }): Promise<Result>; // HU-34
-  removeDocument(id: string, documentId: string): Promise<Result>; // HU-34
-  addAdvance(id: string, input: AdvanceInput): Promise<Result<SalaryAdvance>>; // HU-35
-  updateAdvance(id: string, advanceId: string, input: AdvanceInput): Promise<Result>; // HU-35
-  cancelAdvance(id: string, advanceId: string): Promise<Result>; // HU-35
+  getRecord(id: string): Promise<EmployeeRecord | null>; // HU-23, 29, 31
+  create(input: EmployeeInput): Promise<Result<Employee>>; // HU-21
+  update(id: string, input: EmployeeInput): Promise<Result<Employee>>; // HU-24
+  deactivate(id: string, input: StatusChangeInput & { reason: string }): Promise<Result>; // HU-25
+  reactivate(id: string, input: StatusChangeInput): Promise<Result>; // HU-25
+  history(id: string, filters: WorkHistoryFilters): Promise<WorkHistoryEntry[]>; // HU-26
+  addVacation(id: string, input: VacationInput): Promise<Result>; // HU-27
+  updateVacation(id: string, vacationId: string, input: VacationInput): Promise<Result>; // HU-27
+  cancelVacation(id: string, vacationId: string): Promise<Result>; // HU-27
+  addDisability(id: string, input: DisabilityInput): Promise<Result>; // HU-28
+  updateDisability(id: string, disabilityId: string, input: DisabilityInput): Promise<Result>; // HU-28
+  cancelDisability(id: string, disabilityId: string): Promise<Result>; // HU-28
+  addDocument(id: string, input: DocumentInput): Promise<Result>; // HU-29
+  replaceDocument(id: string, documentId: string, file: { fileName: string; size: number }): Promise<Result>; // HU-29
+  removeDocument(id: string, documentId: string): Promise<Result>; // HU-29
+  addAdvance(id: string, input: AdvanceInput): Promise<Result<SalaryAdvance>>; // HU-30
+  updateAdvance(id: string, advanceId: string, input: AdvanceInput): Promise<Result>; // HU-30
+  cancelAdvance(id: string, advanceId: string): Promise<Result>; // HU-30
 }
 
 export interface PayrollService {
-  list(filters: PayrollFilters): Promise<PayrollSummary[]>; // HU-17
-  get(id: string): Promise<PayrollDetail | null>; // HU-17
-  create(input: CreatePayrollInput): Promise<Result<Payroll>>; // HU-16 (el servidor calcula las líneas)
-  editLine(payrollId: string, employeeId: string, input: { overtimeHours: number; extraDeduction: number; reason: string }): Promise<Result>; // HU-18
-  close(payrollId: string): Promise<Result>; // cierre (requisito de HU-18 y HU-24)
-  checkCcss(payrollId: string): Promise<CcssCheck>; // HU-24
+  list(filters: PayrollFilters): Promise<PayrollSummary[]>; // HU-14
+  get(id: string): Promise<PayrollDetail | null>; // HU-14
+  create(input: CreatePayrollInput): Promise<Result<Payroll>>; // HU-13 (el servidor calcula las líneas)
+  editLine(payrollId: string, employeeId: string, input: { overtimeHours: number; extraDeduction: number; reason: string }): Promise<Result>; // HU-15
+  close(payrollId: string): Promise<Result>; // cierre (requisito de HU-15)
   payslip(payrollId: string, employeeId: string): Promise<Payslip | null>; // colillas (alcance)
-  listNovelties(filters: NoveltyFilters): Promise<Novelty[]>; // HU-19
-  saveNovelty(input: NoveltyInput, id?: string): Promise<Result<Novelty>>; // HU-19
-  cancelNovelty(id: string): Promise<Result>; // HU-19
-  salaryView(employeeId: string, payrollId?: string): Promise<EmployeeSalaryView | null>; // HU-20
-  updateSalaryData(employeeId: string, input: SalaryDataInput): Promise<Result>; // HU-21
-  listRates(): Promise<GlobalRate[]>; // HU-22
-  updateRate(id: string, input: RateInput): Promise<Result<GlobalRate>>; // HU-22
-  calculateLiquidation(input: LiquidationInput): Promise<Result<LiquidationResult>>; // HU-23
-  periodsForAdvances(): Promise<{ id: string; label: string }[]>; // HU-35
+  listNovelties(filters: NoveltyFilters): Promise<Novelty[]>; // HU-16
+  saveNovelty(input: NoveltyInput, id?: string): Promise<Result<Novelty>>; // HU-16
+  cancelNovelty(id: string): Promise<Result>; // HU-16
+  salaryView(employeeId: string, payrollId?: string): Promise<EmployeeSalaryView | null>; // HU-17
+  updateSalaryData(employeeId: string, input: SalaryDataInput): Promise<Result>; // HU-18
+  listRates(): Promise<GlobalRate[]>; // HU-19
+  updateRate(id: string, input: RateInput): Promise<Result<GlobalRate>>; // HU-19
+  calculateLiquidation(input: LiquidationInput): Promise<Result<LiquidationResult>>; // HU-20
+  periodsForAdvances(): Promise<{ id: string; label: string }[]>; // HU-30
 }
 
 export interface CalendarService {
-  month(year: number, month0: number): Promise<CalendarEvent[]>; // HU-55 a 60
+  month(year: number, month0: number): Promise<CalendarEvent[]>; // HU-45 a 48
 }
 
 export interface DashboardService {
-  summary(): Promise<DashboardSummary>; // HU-61, 62, 63
-  compareExpenses(mode: ComparisonMode, a: PeriodRef, b: PeriodRef): Promise<ExpenseComparison>; // HU-64
-  comparePayroll(mode: ComparisonMode, a: PeriodRef, b: PeriodRef): Promise<PayrollComparison>; // HU-65
-  availablePeriods(): Promise<{ years: number[] }>;
+  summary(): Promise<DashboardSummary>; // HU-49, 50, 51
+  compareExpenses(mode: ComparisonMode, a: PeriodRef, b: PeriodRef): Promise<ExpenseComparison>; // reporte por categoría (HU-41 esc. 3, HU-38)
 }
 
 export type Services = {

@@ -13,7 +13,7 @@ import { parseLineEdit } from "../validation";
 import { NoveltyModal, type NoveltyModalState } from "./novelty-modal";
 import { PayrollStatusBadge, PayslipModal, RecalcBadge } from "./payroll-parts";
 
-/** HU-17 esc. 2 (desglose individual), HU-18 (editar y recalcular borrador) y HU-19 (horas y permisos del empleado). */
+/** HU-14 esc. 2 (desglose individual), HU-15 (editar y recalcular borrador) y HU-16 (horas y permisos del empleado). */
 export function PayrollEmployeeView({ payrollId, employeeId }: { payrollId: string; employeeId: string }) {
   const q = useQuery(["payroll", payrollId], () => services.payroll.get(payrollId));
   const novelties = useQuery(["novelties", payrollId, employeeId], () => services.payroll.listNovelties({ payrollId, employeeId }));

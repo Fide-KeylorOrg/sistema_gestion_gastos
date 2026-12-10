@@ -5,7 +5,6 @@ import { useState } from "react";
 import { services } from "@/services";
 import { useQuery } from "@/lib/use-query";
 import { formatDate } from "@/lib/format";
-import type { CcssCheck } from "../types";
 import { Alert, Button, Card, ConfirmDialog, DemoNotice, EmptyState, ErrorState, Loading, Modal, PageHeader, ServerPending, Table, TableWrap, Td, Th, THead, Tr, useToast } from "@/components/ui";
 import { useSession } from "@/features/access/demo-session";
 import { SalaryAmount } from "@/features/access/salary-amount";
@@ -17,7 +16,6 @@ export function PayrollDetailView({ payrollId }: { payrollId: string }) {
   const { can } = useSession();
   const toast = useToast();
   const [closing, setClosing] = useState(false);
-  const [ccss, setCcss] = useState<CcssCheck | null>(null);
   const [slips, setSlips] = useState(false);
   const [slip, setSlip] = useState<string | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
@@ -41,9 +39,8 @@ export function PayrollDetailView({ payrollId }: { payrollId: string }) {
         subtitle={<span className="inline-flex items-center gap-2"><PayrollStatusBadge status={payroll.status} />{closed && payroll.closedAt && <span>Cerrada el {formatDate(payroll.closedAt)}</span>}{recalcPending && <RecalcBadge />}</span>}
         backHref="/planilla" backLabel="Volver a planillas"
         actions={<>
-          {!closed && can("payroll.edit") && <Button variant="secondary" icon="lock" onClick={() => { setProblem(null); setClosing(true); }}>Cerrar planilla</Button>}
-          <Button variant="secondary" icon="receipt" onClick={async () => setCcss(await services.payroll.checkCcss(payrollId))}>Generar archivo CCSS</Button>
-          <Button icon="receipt_long" onClick={() => setSlips(true)}>Generar comprobantes</Button>
+          <Button variant={closed ? "primary" : "secondary"} icon="receipt_long" onClick={() => setSlips(true)}>Generar comprobantes</Button>
+          {!closed && can("payroll.edit") && <Button icon="lock" onClick={() => { setProblem(null); setClosing(true); }}>Cerrar planilla</Button>}
         </>} />
       <div className="mb-4 space-y-3">
         <DemoNotice />
@@ -79,13 +76,6 @@ export function PayrollDetailView({ payrollId }: { payrollId: string }) {
       </div>
 
       <ConfirmDialog open={closing} title="Cerrar planilla" message="Al cerrarla, la planilla no podrá editarse ni recalcularse, y los adelantos pendientes del período pasarán a descontados." confirmLabel="Cerrar planilla" busy={false} onCancel={() => setClosing(false)} onConfirm={close}>{problem && <Alert tone="danger">{problem}</Alert>}</ConfirmDialog>
-
-      <Modal open={ccss !== null} onClose={() => setCcss(null)} size="sm" title="Archivo de planilla CCSS" footer={<Button variant="secondary" onClick={() => setCcss(null)}>Cerrar</Button>}>
-        {ccss?.ok ? <Alert tone="info" title="Listo para generar">El archivo con el formato de la CCSS lo generará y descargará el servidor. No está disponible en la demostración.</Alert>
-          : ccss?.reason === "NOT_CLOSED" ? <Alert tone="warning" title="Planilla en borrador">Debe cerrar la planilla antes de generar el archivo CCSS.</Alert>
-          : ccss ? (<div className="space-y-2 text-sm"><Alert tone="danger" title="Faltan datos para la CCSS">No se generó el archivo. Complete los siguientes datos:</Alert>
-              <ul className="list-inside list-disc text-slate-700">{ccss.missing?.map((m, i) => <li key={i}>{m.employee}: {m.field}</li>)}</ul></div>) : null}
-      </Modal>
 
       <Modal open={slips} onClose={() => setSlips(false)} size="md" title="Comprobantes de pago" subtitle="Colillas del período" footer={<Button variant="secondary" onClick={() => setSlips(false)}>Cerrar</Button>}>
         {!can("payroll.salaries") ? <Alert tone="warning" title="Información salarial restringida">No tiene permiso para consultar comprobantes.</Alert> : (

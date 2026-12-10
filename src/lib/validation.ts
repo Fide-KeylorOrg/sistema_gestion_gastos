@@ -41,7 +41,7 @@ export const PASSWORD_MIN_LENGTH = 12;
 export const passwordProblem = (v: string): string | null =>
   v.length < PASSWORD_MIN_LENGTH ? `Debe tener al menos ${PASSWORD_MIN_LENGTH} caracteres.` : null;
 
-/** Formatos y tamaño de archivos adjuntos. PENDIENTE: confirmar valores con la administración (HU-33, 37, 53). */
+/** Formatos y tamaño de archivos adjuntos. PENDIENTE: confirmar valores con la administración (HU-29, 32, 38). */
 export const FILE_RULES = {
   allowedExtensions: ["pdf", "jpg", "jpeg", "png"],
   maxBytes: 5 * 1024 * 1024,

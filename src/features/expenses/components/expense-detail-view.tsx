@@ -60,7 +60,7 @@ export function ExpenseDetailView({ dueId }: { dueId: string }) {
             {paid && <Button variant="secondary" icon="history" onClick={() => setDialog("void")}>Anular pago</Button>}
             <Button variant="secondary" icon="edit" href={`/gastos/${expense.id}/editar`}>Editar gasto</Button>
             {expense.recurrence !== "NONE" && !expense.recurrenceEndsOn && <Button variant="secondary" icon="event_busy" onClick={() => setDialog("finalize")}>Finalizar recurrencia</Button>}
-            <Button variant="danger" icon="delete" onClick={() => setDialog("delete")}>Eliminar</Button>
+            <Button variant="ghost" className="text-red-600" icon="delete" onClick={() => setDialog("delete")}>Eliminar</Button>
           </>
         )}
       />

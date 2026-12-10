@@ -8,7 +8,7 @@ import type { Role } from "@/features/users/types";
 
 type Session = {
   userName: string;
-  /** Rol simulado ("real" = permisos reales del servidor). SOLO PARA RECORRER LA INTERFAZ (HU-12). */
+  /** Rol simulado ("real" = permisos reales del servidor). SOLO PARA RECORRER LA INTERFAZ (HU-9). */
   simulatedRoleId: string;
   setSimulatedRoleId: (id: string) => void;
   roles: Role[];

@@ -14,7 +14,7 @@ import type { GlobalRate, RateScope } from "../types";
 
 const SCOPE_LABEL: Record<RateScope, string> = { OBRERO: "Cuota obrera y retenciones", PATRONAL: "Cargas patronales" };
 
-/** HU-22: consultar y modificar cargas sociales y retenciones globales. Valores de ejemplo, no oficiales. */
+/** HU-19: consultar y modificar cargas sociales y retenciones globales. Valores de ejemplo, no oficiales. */
 export function RatesView() {
   const q = useQuery(["rates"], () => services.payroll.listRates());
   const { can } = useSession();

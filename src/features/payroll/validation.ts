@@ -3,7 +3,7 @@ import type { FieldErrors } from "@/lib/result";
 import type { ISODate } from "@/lib/format";
 import { NOVELTY_MAX, NOVELTY_UNIT, type NoveltyInput, type NoveltyType } from "./types";
 
-/** HU-16 escenario 2. */
+/** HU-13 escenario 2. */
 export function validatePayrollPeriod(v: { periodStart: string; periodEnd: string }): FieldErrors {
   const e: FieldErrors = {};
   if (isBlank(v.periodStart)) e.periodStart = "Indique la fecha inicial.";
@@ -14,7 +14,7 @@ export function validatePayrollPeriod(v: { periodStart: string; periodEnd: strin
   return e;
 }
 
-/** HU-18 escenario 2: horas o deducciones negativas, no numéricas o sin motivo. */
+/** HU-15 escenario 2: horas o deducciones negativas, no numéricas o sin motivo. */
 export function parseLineEdit(v: { overtime: string; extraDeduction: string; reason: string }): { errors: FieldErrors; overtime?: number; extraDeduction?: number } {
   const e: FieldErrors = {};
   const ot = parseNumber(v.overtime || "0");
@@ -29,7 +29,7 @@ export function parseLineEdit(v: { overtime: string; extraDeduction: string; rea
 
 export type NoveltyFormValues = { payrollId: string; employeeId: string; date: string; type: NoveltyType | ""; quantity: string; note: string };
 
-/** HU-19 escenario 2. `period` limita la fecha al período seleccionado. */
+/** HU-16 escenario 2. `period` limita la fecha al período seleccionado. */
 export function parseNoveltyForm(v: NoveltyFormValues, period?: { start: ISODate; end: ISODate }): { errors: FieldErrors; input?: NoveltyInput } {
   const e: FieldErrors = {};
   if (isBlank(v.payrollId)) e.payrollId = "Seleccione el período.";
@@ -50,7 +50,7 @@ export function parseNoveltyForm(v: NoveltyFormValues, period?: { start: ISODate
   return { errors: e, input: { payrollId: v.payrollId, employeeId: v.employeeId, date: v.date, type: v.type as NoveltyType, quantity: q!, note: v.note.trim() || undefined } };
 }
 
-/** HU-22. */
+/** HU-19. */
 export function parseRateForm(v: { value: string; effectiveFrom: string }, percent: boolean): { errors: FieldErrors; value?: number } {
   const e: FieldErrors = {};
   const n = parseNumber(v.value);
@@ -63,7 +63,7 @@ export function parseRateForm(v: { value: string; effectiveFrom: string }, perce
   return Object.keys(e).length ? { errors: e } : { errors: e, value: n! };
 }
 
-/** HU-23 escenarios 2 y 3 (parte de cliente). */
+/** HU-20 escenarios 2 y 3 (parte de cliente). */
 export function validateLiquidation(v: { employeeId: string; exitDate: string; exitReason: string }, hireDate?: ISODate): FieldErrors {
   const e: FieldErrors = {};
   if (isBlank(v.employeeId)) e.employeeId = "Seleccione el empleado.";

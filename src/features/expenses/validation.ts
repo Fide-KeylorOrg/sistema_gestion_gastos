@@ -21,7 +21,7 @@ export type ExpenseFormValues = {
 
 export const parseRecipients = (s: string) => s.split(/[,;\n]/).map((x) => x.trim()).filter(Boolean);
 
-/** HU-37, 39, 40, 41, 42, 47, 51. Devuelve errores por campo o el ExpenseInput listo para el servicio. */
+/** HU-32, 34, 35, 36, 41. Devuelve errores por campo o el ExpenseInput listo para el servicio. */
 export function parseExpenseForm(v: ExpenseFormValues): { errors: FieldErrors; input?: Omit<ExpenseInput, "attachment"> } {
   const errors: FieldErrors = {};
   if (isBlank(v.concept)) errors.concept = MSG.required;
@@ -66,7 +66,7 @@ export function parseExpenseForm(v: ExpenseFormValues): { errors: FieldErrors; i
   };
 }
 
-/** HU-53: monto y fecha del pago. */
+/** HU-38: monto y fecha del pago. */
 export function parsePaymentForm(v: { paidAt: string; amount: string }): { errors: FieldErrors; paidAt?: ISODate; amount?: number } {
   const errors: FieldErrors = {};
   const amount = parseNumber(v.amount);

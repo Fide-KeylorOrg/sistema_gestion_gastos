@@ -11,7 +11,7 @@ import { parseNoveltyForm } from "../validation";
 
 export type NoveltyModalState = { record?: Novelty; payrollId?: string; employeeId?: string } | null;
 
-/** HU-19: registrar y modificar horas extra, feriados trabajados y permisos. El valor asociado lo calcula el servidor. */
+/** HU-16: registrar y modificar horas extra, feriados trabajados y permisos. El valor asociado lo calcula el servidor. */
 export function NoveltyModal({ state, onClose }: { state: NoveltyModalState; onClose: () => void }) {
   const toast = useToast();
   const payrolls = useQuery(["payrolls-all"], () => services.payroll.list({}));

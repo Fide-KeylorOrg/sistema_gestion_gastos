@@ -13,7 +13,7 @@ import { ITEM_KIND_LABEL, lineTotals, PAYROLL_STATUS_LABEL } from "@/features/pa
 import { fullName, SALARY_BASIS_LABEL, type SalaryBasis } from "../types";
 import { parseSalaryForm } from "../validation";
 
-/** HU-20 (consultar detalle salarial y períodos anteriores) y HU-21 (editar datos salariales). */
+/** HU-17 (consultar detalle salarial y períodos anteriores) y HU-18 (editar datos salariales). */
 export function SalaryDetailView({ employeeId }: { employeeId: string }) {
   const { can } = useSession();
   const [periodId, setPeriodId] = useState<string>("");

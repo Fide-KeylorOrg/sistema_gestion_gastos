@@ -36,7 +36,7 @@ type State = {
   novelties: Novelty[];
   rates: GlobalRate[];
   holidays: { date: string; name: string }[];
-  /** Contraseña actual de la sesión de demostración (HU-13): no existe verificación real. */
+  /** Contraseña actual de la sesión de demostración (HU-10): no existe verificación real. */
   demoPassword: string;
 };
 

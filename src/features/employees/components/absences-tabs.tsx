@@ -9,7 +9,7 @@ import { DEMO_TODAY } from "@/services/demo/clock";
 import { DISABILITY_TYPE_LABEL, type DisabilityRecord, type DisabilityType, type Employee, type VacationRecord } from "../types";
 import { validateDateRange } from "../validation";
 
-/** HU-31: registrar, modificar y anular vacaciones. */
+/** HU-27: registrar, modificar y anular vacaciones. */
 export function VacationsTab({ employee, records, canEdit }: { employee: Employee; records: VacationRecord[]; canEdit: boolean }) {
   const toast = useToast();
   const [form, setForm] = useState<{ record?: VacationRecord } | null>(null);
@@ -48,7 +48,7 @@ export function VacationsTab({ employee, records, canEdit }: { employee: Employe
   );
 }
 
-/** HU-32: registrar, modificar y anular incapacidades (comprobante opcional). */
+/** HU-28: registrar, modificar y anular incapacidades (comprobante opcional). */
 export function DisabilitiesTab({ employee, records, canEdit }: { employee: Employee; records: DisabilityRecord[]; canEdit: boolean }) {
   const toast = useToast();
   const [form, setForm] = useState<{ record?: DisabilityRecord } | null>(null);

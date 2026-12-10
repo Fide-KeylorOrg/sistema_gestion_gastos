@@ -12,7 +12,7 @@ export const EVENT_TYPE_LABEL: Record<CalendarEventType, string> = {
   PERMISO: "Permiso",
 };
 
-/** Color e ícono por tipo: se muestra el nombre además del color (accesibilidad, HU-56). */
+/** Color e ícono por tipo: se muestra el nombre además del color (accesibilidad, HU-46). */
 export const EVENT_TYPE_STYLE: Record<CalendarEventType, { chip: string; dot: string; icon: string }> = {
   PLANILLA: { chip: "bg-blue-100 text-blue-800 border-blue-200", dot: "bg-blue-600", icon: "payments" },
   VACACIONES: { chip: "bg-teal-100 text-teal-800 border-teal-200", dot: "bg-teal-600", icon: "beach_access" },
@@ -30,10 +30,10 @@ export type CalendarEvent = {
   title: string;
   /** Colaborador, categoría u otra referencia. */
   subtitle?: string;
-  /** Datos del detalle (HU-57). Los montos salariales llegan en `salaryDetail` y solo se muestran con permiso. */
+  /** Datos del detalle (HU-47). Los montos salariales llegan en `salaryDetail` y solo se muestran con permiso. */
   detail: { label: string; value: string }[];
   salaryDetail?: { label: string; value: string }[];
-  /** Estado de pago de obligaciones (HU-60). */
+  /** Estado de pago de obligaciones (HU-45). */
   dueStatus?: "PENDING" | "OVERDUE" | "PAID";
   dueSoon?: boolean;
   workedHoliday?: { employeeName: string; payrollLabel: string }[];

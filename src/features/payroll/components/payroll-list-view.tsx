@@ -59,7 +59,7 @@ export function PayrollListView() {
   );
 }
 
-/** HU-17 escenarios 1 y 3: consultar la planilla de un período exacto. */
+/** HU-14 escenarios 1 y 3: consultar la planilla de un período exacto. */
 function ConsultPeriod() {
   const router = useRouter();
   const [v, setV] = useState({ periodStart: "", periodEnd: "" });

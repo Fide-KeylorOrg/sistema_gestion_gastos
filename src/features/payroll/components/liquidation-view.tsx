@@ -12,7 +12,7 @@ import { fullName } from "@/features/employees/types";
 import { EXIT_REASON_LABEL, type ExitReason, type LiquidationResult } from "../types";
 import { validateLiquidation } from "../validation";
 
-/** HU-23: calcular la liquidación de un empleado. El cálculo real es del servidor: aquí solo un ejemplo ilustrativo. */
+/** HU-20: calcular la liquidación de un empleado. El cálculo real es del servidor: aquí solo un ejemplo ilustrativo. */
 export function LiquidationView() {
   const { can } = useSession();
   const employees = useQuery(["employees-all"], () => services.employees.list({}));

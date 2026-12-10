@@ -42,7 +42,7 @@ export function EmployeeRecordView({ id }: { id: string }) {
           <>
             {can("payroll.salaries") && <Button variant="secondary" icon="payments" href={`/empleados/${id}/salarial`}>Detalle salarial</Button>}
             {canEdit && <Button variant="secondary" icon="edit" href={`/empleados/${id}/editar`}>Editar</Button>}
-            {canEdit && (e.active ? <Button variant="danger" icon="person_off" onClick={() => setStatusModal("off")}>Inactivar</Button> : <Button icon="person_check" onClick={() => setStatusModal("on")}>Reactivar</Button>)}
+            {canEdit && (e.active ? <Button variant="ghost" className="text-red-600" icon="person_off" onClick={() => setStatusModal("off")}>Inactivar</Button> : <Button icon="person_check" onClick={() => setStatusModal("on")}>Reactivar</Button>)}
           </>
         }
       />
@@ -96,7 +96,7 @@ function SalaryText({ text }: { text: string }) {
   return can("payroll.salaries") ? <>{text}</> : <span className="text-xs text-slate-500">Restringido</span>;
 }
 
-/** HU-29: inactivar (fecha y motivo, con confirmación) y reactivar (fecha de reingreso). */
+/** HU-25: inactivar (fecha y motivo, con confirmación) y reactivar (fecha de reingreso). */
 function StatusModal({ mode, employeeId, hireDate, onClose }: { mode: "off" | "on" | null; employeeId: string; hireDate: string; onClose: () => void }) {
   const toast = useToast();
   const [v, setV] = useState({ date: DEMO_TODAY, reason: "" });

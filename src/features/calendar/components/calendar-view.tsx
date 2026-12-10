@@ -14,7 +14,7 @@ import { EVENT_TYPE_LABEL, EVENT_TYPE_STYLE, type CalendarEvent, type CalendarEv
 const WEEKDAYS = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
 const TODAY = { y: +DEMO_TODAY.slice(0, 4), m: +DEMO_TODAY.slice(5, 7) - 1 };
 
-/** HU-55 a 60: calendario mensual con tipos, filtro, detalle de fecha y alertas de 7 días. */
+/** HU-45 a 48: calendario mensual con tipos, filtro, detalle de fecha y alertas de 7 días. */
 export function CalendarView() {
   const [ym, setYm] = useState(TODAY);
   const [type, setType] = useState<CalendarEventType | "">("");

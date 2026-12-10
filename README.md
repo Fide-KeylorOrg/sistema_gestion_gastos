@@ -52,7 +52,7 @@ Coverage today: CCSS rates from 2023-01-01 to 2028-12-31 (the IVM is fixed until
 
 - **Every December**, Hacienda publishes the income tax brackets for the next year. Add an entry to `INCOME_TAX` (`from` 1 Jan, `to` 31 Dec, the `source` link) before the first January payroll, or that payroll will fail loudly.
 - **When the CCSS or a law changes a rate** (the IVM reaches 12.16% in 2029): end the current `CCSS_RATES` entry the day before, and add a new one starting on the effective date with the changed numbers and the `source`. Never edit an old entry, so past dates keep calculating with the rates they had.
-- The tests check that each table is ordered with no gaps or overlaps. The demo parameters screen (HU-22) only displays today's values and does not feed the calculations.
+- The tests check that each table is ordered with no gaps or overlaps. The demo parameters screen (HU-19) only displays today's values and does not feed the calculations.
 - Aguinaldo and cesantía carry no social charges. The INS 1.00% is the CCSS reference rate for the risk policy and is part of its 26.83% total; the real premium depends on the INS policy.
 
 **Sources (all official except the last line)**

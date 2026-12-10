@@ -18,7 +18,7 @@ export function RolesView() {
 
   return (
     <>
-      <PageHeader title="Roles y permisos" subtitle="Defina qué puede consultar, crear o editar cada rol, incluida la información salarial." actions={<Button icon="add" onClick={() => setMode({ kind: "create" })}>Crear rol</Button>} />
+      <PageHeader title="Roles y permisos" subtitle="Defina qué puede consultar, crear o editar cada rol, incluida la información salarial." actions={<Button variant="secondary" icon="add" onClick={() => setMode({ kind: "create" })}>Crear rol</Button>} />
       <div className="mb-4"><DemoNotice /></div>
       {roles.loading ? <Loading /> : roles.error ? <ErrorState message={roles.error} /> : !roles.data?.length ? <EmptyState message="Aún no hay roles registrados." /> : (
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
@@ -76,7 +76,7 @@ function RoleFormModal({ mode, onClose }: { mode: { kind: "create" } | { kind: "
     const local = validateRoleForm({ name, permissions: perms });
     setErrors(local); setGeneral(null);
     if (Object.keys(local).length) return;
-    if (mode?.kind === "edit" && affected > 0) return setConfirming(true); // HU-11 esc. 2: confirmar impacto
+    if (mode?.kind === "edit" && affected > 0) return setConfirming(true); // confirmar el impacto en los usuarios del rol
     void save();
   }
 

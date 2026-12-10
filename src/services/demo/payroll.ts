@@ -105,18 +105,6 @@ export const demoPayrollService: PayrollService = {
     return ok(undefined);
   },
 
-  async checkCcss(payrollId) {
-    const p = payOf(payrollId);
-    if (!p) return { ok: false, reason: "NOT_CLOSED" };
-    if (p.status !== "CLOSED") return { ok: false, reason: "NOT_CLOSED" };
-    // PENDIENTE: la lista exacta de campos de la plantilla CCSS la definirá el backend. Aquí se exige la dirección como ejemplo.
-    const missing = (db.lines[payrollId] ?? [])
-      .map((l) => ({ l, e: db.employees.find((x) => x.id === l.employeeId)! }))
-      .filter(({ e }) => !e.address)
-      .map(({ l }) => ({ employee: l.employeeName, field: "Dirección" }));
-    return missing.length ? { ok: false, reason: "MISSING_DATA", missing } : { ok: true };
-  },
-
   async payslip(payrollId, employeeId) {
     const p = payOf(payrollId);
     const l = db.lines[payrollId]?.find((x) => x.employeeId === employeeId);
@@ -146,7 +134,7 @@ export const demoPayrollService: PayrollService = {
     if (id) {
       const n = db.novelties.find((x) => x.id === id);
       if (!n) return fail("NOT_FOUND", "El registro no existe.");
-      Object.assign(n, base); // sustituye el efecto anterior sin duplicar (HU-19 esc. 3)
+      Object.assign(n, base); // sustituye el efecto anterior sin duplicar (HU-16 esc. 3)
       result = n;
     } else {
       result = { id: uid("nov"), ...base, cancelled: false };
@@ -199,7 +187,7 @@ export const demoPayrollService: PayrollService = {
     // Solo cambian las planillas en borrador cuyo período empieza desde la vigencia (HU-18).
     for (const p of db.payrolls.filter((x) => x.status === "DRAFT" && x.periodStart >= input.effectiveFrom)) markRecalc(p.id, employeeId);
     db.workHistory.unshift({ id: uid("wh"), employeeId, date: input.effectiveFrom, type: "CAMBIO_SALARIAL", detail: "Datos salariales actualizados.", actorName: "Damaris Salas", amount: input.baseSalary });
-    // Las planillas cerradas conservan su instantánea (PayrollLine): no se tocan (HU-21 esc. 3).
+    // Las planillas cerradas conservan su instantánea (PayrollLine): no se tocan (HU-18 esc. 3).
     done();
     return ok(undefined);
   },

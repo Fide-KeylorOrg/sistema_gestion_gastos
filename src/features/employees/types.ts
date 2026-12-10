@@ -96,7 +96,7 @@ export const DOCUMENT_TYPE_LABEL: Record<DocumentType, string> = {
   COMPROBANTE_INCAPACIDAD: "Comprobante de incapacidad",
   OTRO: "Otro",
 };
-/** Tipos que llevan fecha de vencimiento (HU-33 escenario 3). PENDIENTE: confirmar cuáles con la administración. */
+/** Tipos que llevan fecha de vencimiento (HU-29). PENDIENTE: confirmar cuáles con la administración. */
 export const DOCUMENT_TYPES_WITH_EXPIRY: DocumentType[] = ["CONTRATO"];
 
 export type EmployeeDocument = {
@@ -121,12 +121,12 @@ export type SalaryAdvance = {
   discountPeriodLabel: string;
   note?: string;
   status: AdvanceStatus;
-  /** Descontado en una planilla cerrada: no se puede modificar ni anular (HU-35 escenario 3). */
+  /** Descontado en una planilla cerrada: no se puede modificar ni anular (HU-30 escenario 3). */
   lockedByClosedPayroll: boolean;
 };
 export type AdvanceInput = { amount: number; date: ISODate; discountPeriodId: string; note?: string };
 
-/** Datos agregados del expediente (HU-27). Los campos salariales llegan vacíos si no hay permiso. */
+/** Datos agregados del expediente (HU-23). Los campos salariales llegan vacíos si no hay permiso. */
 export type EmployeeRecord = {
   employee: Employee;
   documents: EmployeeDocument[];
